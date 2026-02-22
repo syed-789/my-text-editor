@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test</title>
+</head>
+<body>
+  <h1>Hello, it works 🎉</h1>
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+  <title>Web Text Editor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 40px;
+      text-align: center;
+    }
+
+    textarea {
+      width: 80%;
+      height: 300px;
+      font-size: 16px;
+      padding: 15px;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 10px 16px;
+      margin: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>My Web Text Editor</h2>
+
+  <textarea id="editor" placeholder="Start typing..."></textarea>
+  <br><br>
+
+  <button onclick="makeBold()">Bold</button>
+  <button onclick="makeItalic()">Italic</button>
+  <button onclick="clearText()">Clear</button>
+  <button onclick="downloadText()">Download</button>
+
+  <script>
+    function makeBold() {
+      editor.style.fontWeight = "bold";
+    }
+
+    function makeItalic() {
+      editor.style.fontStyle = "italic";
+    }
+
+    function clearText() {
+      editor.value = "";
+    }
+
+    function downloadText() {
+      const text = editor.value;
+      const blob = new Blob([text], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "mytext.txt";
+      link.click();
+    }
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Docs Style Editor</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #f1f3f4;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Top bar */
+    .topbar {
+      background: white;
+      padding: 12px 20px;
+      border-bottom: 1px solid #ddd;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: white;
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+    }
+
+    .toolbar button {
+      margin: 0 5px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    /* Editor container */
+    .page {
+      background: white;
+      width: 800px;
+      min-height: 1000px;
+      margin: 30px auto;
+      padding: 40px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .editor {
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      line-height: 1.6;
+      resize: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">My Docs</div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button onclick="boldText()">Bold</button>
+    <button onclick="italicText()">Italic</button>
+    <button onclick="clearText()">Clear</button>
+    <button onclick="downloadText()">Download</button>
+  </div>
+
+  <!-- Page -->
+  <div class="page">
+    <textarea id="editor" class="editor" placeholder="Start typing your document..."></textarea>
+  </div>
+
+  <script>
+    const editor = document.getElementById("editor");
+
+    function boldText() {
+      editor.style.fontWeight = "bold";
+    }
+
+    function italicText() {
+      editor.style.fontStyle = "italic";
+    }
+
+    function clearText() {
+      editor.value = "";
+    }
+
+    function downloadText() {
+      const blob = new Blob([editor.value], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "document.txt";
+      link.click();
+    }
+  </script>
+
+</body>
+</html>
